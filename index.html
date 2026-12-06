@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f1e8">
+    <meta name="description" content="Un pequeño recordatorio diario para parar, respirar y estar cerca de quienes quieres.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Pausa">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="daily-content.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#inicio" aria-label="Un respiro, inicio"><span class="mark" aria-hidden="true">✳</span> un respiro</a>
+        <button class="icon-button" id="open-settings" type="button" aria-haspopup="dialog" aria-label="Personalizar esta página" title="Personalizar">☼</button>
+      </header>
+
+      <section class="hero" id="inicio" aria-labelledby="greeting">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> UN LUGAR SOLO VUESTRO</p>
+        <h1 id="greeting">Buenos días<span class="name-mark" id="name-mark" hidden>, <span id="person-name"></span></span>.</h1>
+        <p class="intro">El mundo puede esperar un momento. Este ratito es para ti.</p>
+
+        <article class="message-card" aria-live="polite" aria-atomic="true">
+          <div class="card-topline"><span>UNA NOTA PARA HOY</span><span id="today-date"></span></div>
+          <div class="sun-art" aria-hidden="true"><span></span></div>
+          <p class="daily-message" id="daily-message"></p>
+          <p class="signature" id="signature">Con cariño, siempre.</p>
+          <div class="card-footer"><span class="tiny-star" aria-hidden="true">✳</span><span>Hecha pensando en ti</span><span class="tiny-star" aria-hidden="true">✳</span></div>
+        </article>
+
+        <button class="presence-button" id="presence-button" type="button" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">✓</span>
+          <span id="presence-label">Me guardo este momento</span>
+        </button>
+        <p class="privacy-note"><span aria-hidden="true">♡</span> Tus mensajes se quedan en este dispositivo.</p>
+      </section>
+
+      <footer class="site-footer">
+        <span>Un detalle pequeño, para los días normales.</span>
+        <nav class="footer-actions" aria-label="Más información">
+          <button class="text-button" id="install-button" type="button">Guardar en el iPhone</button>
+          <button class="text-button" id="about-button" type="button">¿Qué es esto?</button>
+        </nav>
+      </footer>
+    </main>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="dialog-card" id="settings-form">
+        <button class="dialog-close" value="cancel" aria-label="Cerrar">×</button>
+        <p class="eyebrow">A VUESTRO GUSTO</p>
+        <h2 id="settings-title">Hazlo vuestro</h2>
+        <p class="dialog-intro">El nombre y las notas se guardan solo en este dispositivo. Puedes cambiarlos cuando quieras.</p>
+        <label for="name-input">¿Cómo quieres que te llame?</label>
+        <input id="name-input" name="name" maxlength="32" autocomplete="given-name" placeholder="Tu nombre">
+        <label for="signature-input">Firma de las notas</label>
+        <input id="signature-input" name="signature" maxlength="48" placeholder="Con cariño, siempre.">
+        <label for="messages-input">Vuestras notas <span class="label-hint">(una por línea; se elegirá una cada día)</span></label>
+        <textarea id="messages-input" name="messages" rows="6" maxlength="1600" placeholder="Estoy orgullosa de ti.&#10;Acuérdate de respirar: no tienes que resolverlo todo hoy."></textarea>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="reset-settings" type="button">Restaurar las notas iniciales</button>
+          <button class="save-button" value="save">Guardar cambios</button>
+        </div>
+        <p class="form-feedback" id="form-feedback" role="status"></p>
+      </form>
+    </dialog>
+
+    <dialog id="about-dialog" aria-labelledby="about-title">
+      <form method="dialog" class="dialog-card about-card">
+        <button class="dialog-close" value="cancel" aria-label="Cerrar">×</button>
+        <p class="eyebrow">UNA IDEA SENCILLA</p>
+        <h2 id="about-title">Un respiro, para volver a lo importante.</h2>
+        <p>Este es tu rincón de mensajes: una nota diaria y un momento de pausa, hecho pensando en ti.</p>
+        <p>La página no bloquea otras aplicaciones. Si usas una etiqueta NFC o un código QR para bloquearlas, esa parte se configura en una app compatible aparte.</p>
+        <button class="save-button" value="close">Entendido</button>
+      </form>
+    </dialog>
+
+    <dialog id="install-dialog" aria-labelledby="install-title">
+      <form method="dialog" class="dialog-card about-card">
+        <button class="dialog-close" value="cancel" aria-label="Cerrar">×</button>
+        <p class="eyebrow">A UN TOQUE DE DISTANCIA</p>
+        <h2 id="install-title">Guárdame en tu iPhone</h2>
+        <p>Abre este enlace en Safari, toca <strong>Compartir</strong> y elige <strong>Añadir a pantalla de inicio</strong>. Activa <strong>Abrir como app web</strong> y pulsa <strong>Añadir</strong>.</p>
+        <p>Aparecerá un icono propio en tu pantalla de inicio. Tus cambios y mensajes personales se guardan en ese iPhone.</p>
+        <button class="save-button" value="close">Entendido</button>
+      </form>
+    </dialog>
+
+    <noscript><p class="noscript">Activa JavaScript para ver y personalizar la nota diaria.</p></noscript>
+  </body>
+</html>
